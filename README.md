@@ -6,7 +6,7 @@
 
 
 # Project Files Structure:
-
+```
 space-invaders/
 │
 ├── index.html                 # Main HTML file
@@ -51,3 +51,5 @@ space-invaders/
 │   └── sounds/               # Sound effects
 │
 └── README.md                 # Project readme
+
+```
