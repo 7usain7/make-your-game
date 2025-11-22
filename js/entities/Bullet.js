@@ -1,0 +1,57 @@
+export class Bullet {
+  constructor(x, y, velocityY, playerBullet = true) {
+    this.x = x;
+    this.y = y;
+    this.velocityY = velocityY;
+    this.playerBullet = playerBullet;
+    this.width = 4;
+    this.height = 15;
+    this.clearBullit = false;
+    
+    this.element = this.createElement();
+    
+    document.getElementById('game-container').appendChild(this.element);
+  }
+
+  createElement() {
+    const div = document.createElement('div');
+    
+    div.style.cssText = `
+      position: absolute;
+      width: ${this.width}px;
+      height: ${this.height}px;
+      background-color: #fff;
+      border-radius: 2px;
+      box-shadow: 0 0 5px #fff;
+    `;
+    
+    this.updateElementPosition(div);
+    
+    return div;
+  }
+
+  updateElementPosition(element = this.element) {
+    element.style.transform = `translate(${this.x}px, ${this.y}px)`;
+  }
+
+  update(deltaTime, gameHeight) {
+    this.y += this.velocityY * deltaTime;
+    
+    // Check if off-screen
+    if (this.y < -this.height || this.y > gameHeight) {
+      this.clearBullit = true;
+      return;
+    }
+    
+    this.updateElementPosition();
+  }
+
+  destroy() {
+    // Remove from DOM
+    if (this.element && this.element.parentNode) {
+      this.element.parentNode.removeChild(this.element);
+    }
+  }
+
+  // Hit detection TODO:
+}

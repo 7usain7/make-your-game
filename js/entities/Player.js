@@ -1,3 +1,5 @@
+import { SETTINGS } from "../config/Settings.js";
+
 export class Player {
   constructor(x, y, speed) {
     this.x = x;
@@ -5,6 +7,7 @@ export class Player {
     this.speed = speed;
     this.width = 40;
     this.height = 30;
+    this.shootCoolDown = 0;
     
     this.element = this.createElement();
     
@@ -49,11 +52,37 @@ export class Player {
     
     // Keeps player on screen
     this.x = Math.max(0, Math.min(this.x, gameWidth - this.width));
+
+    // Decrease shot cooldown timer every frame
+    if (this.shootCoolDown > 0) {
+      this.shootCoolDown -= deltaTime;
+    }
     
     // Only update DOM if player moved
     if (moved) {
       this.updateElementPosition();
     }
+  }
+
+  canShoot() {
+    return this.shootCoolDown <= 0;
+  }
+
+  shoot() {
+    if (!this.canShoot()) {
+      return false;
+    }
+
+    this.shootCoolDown = SETTINGS.PLAYER_FIRE_COOLDOWN;
+    
+    return true;
+  }
+
+    getBulletSpawnPosition() {
+    return {
+      x: this.x + (this.width / 2) - 2,
+      y: this.y
+    };
   }
 
   destroy() {``

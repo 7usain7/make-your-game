@@ -2,6 +2,7 @@ import { SETTINGS } from '../config/Settings.js';
 import { FPSCounter } from '../utils/FPS.js';
 import { InputHandler } from './InputHandler.js';
 import { Player } from '../entities/Player.js';
+import { EntityManager } from './EntityManager.js';
 
 export class Game {
   constructor() {
@@ -13,6 +14,7 @@ export class Game {
     this.gameContainer = document.getElementById('game-container');
     this.inputHandler = new InputHandler();
     this.player = null;
+    this.entityManager = new EntityManager();
 
     this.createFPSDisplay();
   }
@@ -62,7 +64,16 @@ export class Game {
   update(deltaTime) {
     if (this.player) {
       this.player.update(deltaTime, this.inputHandler, SETTINGS.GAME_WIDTH);
+
+      // Check if spacebar pressed AND player can shoot
+      if (this.inputHandler.isKeyPressed(' ') && this.player.canShoot()) {
+        if (this.player.shoot()) {
+          const spawnPos = this.player.getBulletSpawnPosition();
+          this.entityManager.createplayerBullet(spawnPos.x, spawnPos.y);
+        }
+      }
     }
+     this.entityManager.update(deltaTime);
   }
 
   render() {
@@ -118,6 +129,8 @@ export class Game {
     if (this.inputHandler) {
       this.inputHandler.destroy();
     }
+
+    this.entityManager.destroy();
 
     console.log('Game stopped'); // TODO:
   }
