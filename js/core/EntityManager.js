@@ -3,9 +3,11 @@ import { SETTINGS } from "../config/Settings.js";
 import { EnemyFormation } from "../systems/EnemyFormation.js";
 
 export class EntityManager {
-  constructor() {
+  constructor(scoreSystem, levelSystem) {
     this.bullets = [];
     this.enemyFormation = null;
+    this.scoreSystem = scoreSystem;
+    this.levelSystem = levelSystem;
   }
 
   createplayerBullet(x, y) {
@@ -31,11 +33,25 @@ export class EntityManager {
       }
     }
 
+    this.checkCollisions();
+
     if (this.enemyFormation) {
       this.enemyFormation.update(deltaTime);
       this.enemyFormation.removeDeadEnemies();
+
+      if (this.enemyFormation.getEnemies().length === 0) {
+        this.enemyFormation.destroy();
+        this.enemyFormation = null;
+        this.levelSystem.updateLevel();
+
+        if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
+          // TODO: Dispaly win
+          console.log("You Win!")
+        } else {
+          this.createEnemyFormation();
+        }
+      }
     }
-    this.checkCollisions();
   }
 
   getEnemies() {
@@ -69,7 +85,8 @@ export class EntityManager {
           if (this.checkCollision(bulletArea, enemyArea)) {
             bullet.clearBullit = true;
             enemy.isDead = true;
-            break
+            this.scoreSystem.updateScore();
+            break;
           }
         }
       }
