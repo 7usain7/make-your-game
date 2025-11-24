@@ -17,30 +17,53 @@ export class Game {
     this.inputHandler = new InputHandler();
     this.player = null;
 
+    this.createHUDContainer();
+    this.createFPSDisplay();
+
     this.scoreSystem = new ScoreSystem();
     this.scoreSystem.createScoreDisplay();
+
     this.levelSystem = new LevelSystem();
     this.levelSystem.createLevelDisplay();
+
     this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem);
-    this.createFPSDisplay();
+  }
+
+  createHUDContainer() {
+    // Create HUD container if it dos not exist
+    if (!document.getElementById("hud-container")) {
+      const hudContainer = document.createElement("div");
+      hudContainer.id = "hud-container";
+      hudContainer.className = "hud-container";
+
+      const hudLeft = document.createElement("div");
+      hudLeft.className = "hud-left";
+      hudLeft.id = "hud-left";
+
+      const hudCenter = document.createElement("div");
+      hudCenter.className = "hud-center";
+      hudCenter.id = "hud-center";
+
+      const hudRight = document.createElement("div");
+      hudRight.className = "hud-right";
+      hudRight.id = "hud-right";
+
+      hudContainer.appendChild(hudLeft);
+      hudContainer.appendChild(hudCenter);
+      hudContainer.appendChild(hudRight);
+
+      document.body.appendChild(hudContainer);
+    }
   }
 
   createFPSDisplay() {
+    // Create FPS display
     this.fpsDisplay = document.createElement("div");
     this.fpsDisplay.id = "fps-counter";
-    this.fpsDisplay.style.cssText = `
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      color: lime;
-      font-family: monospace;
-      font-size: 16px;
-      background: rgba(0,0,0,0.7);
-      padding: 5px 10px;
-      border-radius: 3px;
-      z-index: 9999;
-    `;
-    document.body.appendChild(this.fpsDisplay);
+    this.fpsDisplay.className = "hud-item";
+    this.fpsDisplay.innerHTML = "FPS: 60";
+
+    document.getElementById("hud-right").appendChild(this.fpsDisplay);
   }
 
   gameLoop(timestamp) {
@@ -94,8 +117,7 @@ export class Game {
     if (fps < 45) color = "red";
 
     this.fpsDisplay.style.color = color;
-    this.fpsDisplay.innerHTML = `
-      FPS: ${fps}<br>`;
+    this.fpsDisplay.innerHTML = `FPS: ${fps}`;
   }
 
   start() {
@@ -106,7 +128,7 @@ export class Game {
     this.lastTimestamp = 0;
 
     const playerX = SETTINGS.GAME_WIDTH / 2 - 20;
-    const playerY = SETTINGS.GAME_HEIGHT - 60;
+    const playerY = SETTINGS.GAME_HEIGHT - 100;
     this.player = new Player(playerX, playerY, SETTINGS.PLAYER_SPEED);
 
     this.entityManager.createEnemyFormation();

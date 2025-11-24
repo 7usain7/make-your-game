@@ -6,30 +6,32 @@ export class ScoreSystem {
   }
 
   createScoreDisplay() {
-    this.scoreDisplay = document.createElement("div");
-    this.scoreDisplay.id = "score-counter";
-    this.scoreDisplay.style.cssText = `
-    position: fixed;
-    top: 10px;
-    left: 50%; 
-    transform: translateX(-50%);    
-    color: white;
-    font-family: monospace;
-    font-size: 20px;
-    padding: 5px 10px;
-    border-radius: 3px;
-    z-index: 9999;
-  `;
-    this.scoreDisplay.innerHTML = `
-    Score: ${this.scoreValue} <br>`;
-    document.body.appendChild(this.scoreDisplay);
+    this.scoreDisplay = document.createElement('div');
+    this.scoreDisplay.id = 'score-counter';
+    this.scoreDisplay.className = 'hud-item';
+    this.scoreDisplay.innerHTML = `Score: ${this.scoreValue}`;
+
+    // Wait for HUD container to exist
+    const hudCenter = document.getElementById('hud-center');
+    if (hudCenter) {
+      hudCenter.appendChild(this.scoreDisplay);
+    } else {
+      this.scoreDisplay.style.cssText = `
+      position: fixed;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+    `;
+      document.body.appendChild(this.scoreDisplay);
+    }
   }
 
   updateScore() {
     this.scoreValue += SETTINGS.ENEMY_1_SCORE_VALUE;
 
     if (this.scoreDisplay) {
-      this.scoreDisplay.innerHTML = `Score: ${this.scoreValue} <br>`;
+      this.scoreDisplay.innerHTML = `Score: ${this.scoreValue}`;
     }
 
     return this.scoreValue;

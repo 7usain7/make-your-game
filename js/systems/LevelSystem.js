@@ -5,23 +5,24 @@ export class LevelSystem {
   }
 
   createLevelDisplay() {
-    this.LevelDisplay = document.createElement("div");
-    this.LevelDisplay.id = "level-counter";
-    this.LevelDisplay.style.cssText = `
-    position: fixed;
-    top: 10px;
-    left: 40%; 
-    transform: translateX(-40%);    
-    color: white;
-    font-family: monospace;
-    font-size: 20px;
-    padding: 5px 10px;
-    border-radius: 3px;
-    z-index: 9999;
-  `;
-    this.LevelDisplay.innerHTML = `
-    Level: ${this.level} <br>`;
-    document.body.appendChild(this.LevelDisplay);
+    this.LevelDisplay = document.createElement('div');
+    this.LevelDisplay.id = 'level-counter';
+    this.LevelDisplay.className = 'hud-item';
+    this.LevelDisplay.innerHTML = `Level: ${this.level}`;
+
+    // Wait for HUD container to exist
+    const hudLeft = document.getElementById('hud-left');
+    if (hudLeft) {
+      hudLeft.appendChild(this.LevelDisplay);
+    } else {
+      this.LevelDisplay.style.cssText = `
+      position: fixed;
+      top: 15px;
+      left: 20px;
+      z-index: 9999;
+    `;
+      document.body.appendChild(this.LevelDisplay);
+    }
   }
 
   getLevel() {
@@ -32,7 +33,7 @@ export class LevelSystem {
     this.level += 1;
 
     if (this.LevelDisplay) {
-      this.LevelDisplay.innerHTML = `Level: ${this.level} <br>`;
+      this.LevelDisplay.innerHTML = `Level: ${this.level}`;
     }
 
     return this.level;

@@ -6,7 +6,7 @@ export class EnemyFormation {
     this.direction = 1;
     this.speed = SETTINGS.ENEMY_SPEED;
     this.formationX = 0;
-    this.formationY = 10; // staring y position
+    this.formationY = 100; // staring y position
 
     this.createFormation();
   }
