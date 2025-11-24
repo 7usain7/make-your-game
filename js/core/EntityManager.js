@@ -33,6 +33,46 @@ export class EntityManager {
 
     if (this.enemyFormation) {
       this.enemyFormation.update(deltaTime);
+      this.enemyFormation.removeDeadEnemies();
+    }
+    this.checkCollisions();
+  }
+
+  getEnemies() {
+    if (this.enemyFormation) {
+      return this.enemyFormation.getEnemies();
+    }
+    return [];
+  }
+
+  checkCollision(bulletArea, entitieArea) {
+    return (
+      bulletArea.right > entitieArea.left &&
+      bulletArea.left < entitieArea.right &&
+      bulletArea.bottom > entitieArea.top &&
+      bulletArea.top < entitieArea.bottom
+    );
+  }
+
+  checkCollisions() {
+    for (let i = this.bullets.length - 1; i >= 0; i--) {
+      const bullet = this.bullets[i];
+
+      // Get player bullets
+      if (bullet.playerBullet) {
+        const bulletArea = bullet.getPosition();
+
+        const enemies = this.getEnemies();
+        for (const enemy of enemies) {
+          const enemyArea = enemy.getPosition();
+          // Check if its a hit
+          if (this.checkCollision(bulletArea, enemyArea)) {
+            bullet.clearBullit = true;
+            enemy.isDead = true;
+            break
+          }
+        }
+      }
     }
   }
 

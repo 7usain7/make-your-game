@@ -46,12 +46,19 @@ export class Bullet {
     this.updateElementPosition();
   }
 
+  getPosition() {
+    return {
+      left: this.x,
+      right: this.x + this.width,
+      top: this.y,
+      bottom: this.y + this.height
+    };
+  }
+
   destroy() {
     // Remove from DOM
     if (this.element && this.element.parentNode) {
       this.element.parentNode.removeChild(this.element);
     }
   }
-
-  // Hit detection TODO:
 }

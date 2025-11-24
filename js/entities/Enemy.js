@@ -40,6 +40,15 @@ export class Enemy {
     this.updateElementPosition();
   }
 
+  getPosition() {
+    return {
+      left: this.x,
+      right: this.x + this.width,
+      top: this.y,
+      bottom: this.y + this.height
+    };
+  }
+
   destroy() {
     if (this.element && this.element.parentNode) {
       this.element.parentNode.removeChild(this.element);
