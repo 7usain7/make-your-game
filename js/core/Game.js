@@ -102,6 +102,8 @@ export class Game {
     const playerY = SETTINGS.GAME_HEIGHT - 60;
     this.player = new Player(playerX, playerY, SETTINGS.PLAYER_SPEED);
 
+    this.entityManager.createEnemyFormation();
+
     // Start the game loop
     this.gameLoop(0);
   }
