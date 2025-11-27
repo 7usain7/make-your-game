@@ -12,10 +12,15 @@ export class EntityManager {
     this.player = null;
     this.enemyShootTimer = 0;
     this.enemyShootInterval = (SETTINGS.ENEMY_FIRE_INTERVAL) / 1000;
+    this.onGameOver = null;
   }
 
   setPlayer(player) {
     this.player = player;
+  }
+
+  setGameOverCallback(callback) {
+    this.onGameOver = callback;
   }
 
   createplayerBullet(x, y) {
@@ -34,13 +39,10 @@ export class EntityManager {
 
   shootRandomEnemy() {
     if (!this.enemyFormation) {
-      console.log("No enemy formation");
       return;
     }
 
-    const enemies = this.enemyFormation.getEnemies();
-    console.log("Enemies available:", enemies.length);
-    
+    const enemies = this.enemyFormation.getEnemies();    
     if (enemies.length === 0) return;
 
     // Select a random enemy
@@ -52,7 +54,6 @@ export class EntityManager {
     const bulletX = enemyPos.left + (enemyPos.right - enemyPos.left) / 2;
     const bulletY = enemyPos.bottom;
 
-    console.log("Enemy shooting bullet at:", bulletX, bulletY);
     this.createEnemyBullet(bulletX, bulletY);
   }
 
@@ -142,13 +143,32 @@ export class EntityManager {
           const playerArea = this.player.getPosition();
           if (this.checkCollision(bulletArea, playerArea)) {
             bullet.clearBullit = true;
-            this.livesSystem.updateLivesDisplay();
+            this.livesSystem.updateLivesDisplay(1);
+            if (this.livesSystem && this.livesSystem.getLives() === 0) {
+              if (this.onGameOver) {
+                this.onGameOver();
+              }
+            }
             break;
           }
         }
       }
     }
+
+    for (const enemy of this.getEnemies()) {
+      const enemyArea = enemy.getPosition();
+      if (this.checkCollision(enemyArea, this.player.getPosition())) {
+        // Enemy collided with player
+        this.livesSystem.updateLivesDisplay(this.livesSystem.getLives());
+        if (this.livesSystem && this.livesSystem.getLives() === 0) {
+          if (this.onGameOver) {
+            this.onGameOver();
+          }
+        }
+      }
+    }
   }
+
 
   destroy() {
     // Destroy all bullets

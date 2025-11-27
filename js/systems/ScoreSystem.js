@@ -37,6 +37,10 @@ export class ScoreSystem {
     return this.scoreValue;
   }
 
+  getScore() {
+    return this.scoreValue;
+  }
+
   destroy() {
     if (this.scoreDisplay && this.scoreDisplay.parentNode) {
       this.scoreDisplay.parentNode.removeChild(this.scoreDisplay);

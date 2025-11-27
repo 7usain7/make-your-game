@@ -6,19 +6,26 @@ import { EntityManager } from "./EntityManager.js";
 import { ScoreSystem } from "../systems/ScoreSystem.js";
 import { LevelSystem } from "../systems/LevelSystem.js";
 import { LivesSystem } from "../systems/LivesSystem.js";
+import { Timer } from "../systems/Timer.js";
 
 export class Game {
   constructor() {
     this.isRunning = false;
     this.isPaused = false;
     this.lastTimestamp = 0;
-    this.deltaTime = 0; // Time since last frame
+    this.deltaTime = 0;
     this.fpsCounter = new FPSCounter();
     this.gameContainer = document.getElementById("game-container");
     this.inputHandler = new InputHandler();
     this.player = null;
 
+    
     this.createHUDContainer();
+
+    this.Timer = new Timer();
+    this.Timer.createTimerDisplay();
+    this.Timer.start();
+    
     this.createFPSDisplay();
 
     this.scoreSystem = new ScoreSystem();
@@ -31,6 +38,8 @@ export class Game {
     this.LivesSystem.createLivesDisplay();
 
     this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem);
+
+    this.entityManager.setGameOverCallback(() => this.gameOver());
   }
 
   createHUDContainer() {
@@ -159,16 +168,46 @@ export class Game {
     if (this.animationID) {
       cancelAnimationFrame(this.animationID);
     }
+    this.Timer.pause();
 
-    if (this.player) {
-      this.player.destroy();
-    }
-    if (this.inputHandler) {
-      this.inputHandler.destroy();
-    }
+    // if (this.player) {
+    //   this.player.destroy();
+    // }
+    // if (this.inputHandler) {
+    //   this.inputHandler.destroy();
+    // }
 
-    this.entityManager.destroy();
+    // this.entityManager.destroy();
 
     console.log("Game stopped"); // TODO:
+  }
+
+    gameOver() {
+    console.log("GAME OVER! Final Score:", this.scoreSystem.getScore());
+    this.stop();
+    const gameOverOverlay = document.createElement("div");
+    gameOverOverlay.id = "game-over-overlay";
+    gameOverOverlay.style.cssText = `
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      z-index: 10000;
+    `;
+    gameOverOverlay.innerHTML = `
+      <div>GAME OVER</div>
+      <div style="font-size:24px; margin-top:20px;">Final Score: ${this.scoreSystem.getScore()}</div>
+      <div style="font-size:24px; margin-top:20px;">Time Elapsed: ${this.Timer.getTime()}s</div>
+    `;
+
+    document.body.appendChild(gameOverOverlay);
   }
 }

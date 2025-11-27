@@ -3,7 +3,7 @@
 # To do:
 - main menu
 - pause menu with restart and continue
-- countdown timer, lives (health)
+- stopwatch timer, lives (health) ✅
 - Ensure 60 fps performance ✅
 
 
