@@ -4,7 +4,7 @@ export const SETTINGS = {
   GAME_HEIGHT: window.innerHeight,
 
   PLAYER_SPEED: 600,
-  PLAYER_LIVES: 3,
+  PLAYER_LIVES: 1,
   PLAYER_FIRE_COOLDOWN: 0.5,
 
   BULLET_SPEED: 600,

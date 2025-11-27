@@ -187,21 +187,7 @@ export class Game {
     this.stop();
     const gameOverOverlay = document.createElement("div");
     gameOverOverlay.id = "game-over-overlay";
-    gameOverOverlay.style.cssText = `
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.8);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      font-size: 48px;
-      z-index: 10000;
-    `;
+    
     gameOverOverlay.innerHTML = `
       <div>GAME OVER</div>
       <div style="font-size:24px; margin-top:20px;">Final Score: ${this.scoreSystem.getScore()}</div>
