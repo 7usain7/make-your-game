@@ -1,3 +1,5 @@
+import { SETTINGS } from "../config/Settings.js";
+
 export class Enemy {
   constructor(x, y) {
     this.x = x;
@@ -21,7 +23,6 @@ export class Enemy {
       background-color: #ff0000;
       border-radius: 5px;
       box-shadow: 0 0 10px #ff0000;
-      will-change: transform;
     `;
     
     this.updateElementPosition(div);
