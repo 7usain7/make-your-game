@@ -1,7 +1,10 @@
 # make-your-game
 
-
-
+# To do:
+- main menu
+- pause menu with restart and continue
+- countdown timer, lives (health)
+- Ensure 60 fps performance ✅
 
 
 
