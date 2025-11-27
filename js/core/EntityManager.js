@@ -3,11 +3,19 @@ import { SETTINGS } from "../config/Settings.js";
 import { EnemyFormation } from "../systems/EnemyFormation.js";
 
 export class EntityManager {
-  constructor(scoreSystem, levelSystem) {
+  constructor(scoreSystem, levelSystem, livesSystem) {
     this.bullets = [];
     this.enemyFormation = null;
     this.scoreSystem = scoreSystem;
     this.levelSystem = levelSystem;
+    this.livesSystem = livesSystem;
+    this.player = null;
+    this.enemyShootTimer = 0;
+    this.enemyShootInterval = (SETTINGS.ENEMY_FIRE_INTERVAL) / 1000;
+  }
+
+  setPlayer(player) {
+    this.player = player;
   }
 
   createplayerBullet(x, y) {
@@ -15,8 +23,37 @@ export class EntityManager {
     this.bullets.push(bullet);
   }
 
+  createEnemyBullet(x, y) {
+    const bullet = new Bullet(x, y, SETTINGS.ENEMY_BULLET_SPEED, false);
+    this.bullets.push(bullet);
+  }
+
   createEnemyFormation() {
     this.enemyFormation = new EnemyFormation();
+  }
+
+  shootRandomEnemy() {
+    if (!this.enemyFormation) {
+      console.log("No enemy formation");
+      return;
+    }
+
+    const enemies = this.enemyFormation.getEnemies();
+    console.log("Enemies available:", enemies.length);
+    
+    if (enemies.length === 0) return;
+
+    // Select a random enemy
+    const randomIndex = Math.floor(Math.random() * enemies.length);
+    const enemy = enemies[randomIndex];
+
+    // Get enemy position and shoot from center bottom
+    const enemyPos = enemy.getPosition();
+    const bulletX = enemyPos.left + (enemyPos.right - enemyPos.left) / 2;
+    const bulletY = enemyPos.bottom;
+
+    console.log("Enemy shooting bullet at:", bulletX, bulletY);
+    this.createEnemyBullet(bulletX, bulletY);
   }
 
   update(deltaTime) {
@@ -33,6 +70,16 @@ export class EntityManager {
       }
     }
 
+    // Enemy shooting logic
+    if (this.enemyFormation && this.enemyFormation.getEnemies().length > 0) {
+      this.enemyShootTimer += deltaTime;
+
+      if (this.enemyShootTimer >= this.enemyShootInterval) {
+        this.shootRandomEnemy();
+        this.enemyShootTimer = 0;
+      }
+    }
+
     this.checkCollisions();
 
     if (this.enemyFormation) {
@@ -45,8 +92,8 @@ export class EntityManager {
         this.levelSystem.updateLevel();
 
         if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
-          // TODO: Dispaly win
-          console.log("You Win!")
+          // TODO: Display win
+          console.log("You Win!");
         } else {
           this.createEnemyFormation();
         }
@@ -61,31 +108,41 @@ export class EntityManager {
     return [];
   }
 
-  checkCollision(bulletArea, entitieArea) {
+  checkCollision(bulletArea, entityArea) {
     return (
-      bulletArea.right > entitieArea.left &&
-      bulletArea.left < entitieArea.right &&
-      bulletArea.bottom > entitieArea.top &&
-      bulletArea.top < entitieArea.bottom
+      bulletArea.right > entityArea.left &&
+      bulletArea.left < entityArea.right &&
+      bulletArea.bottom > entityArea.top &&
+      bulletArea.top < entityArea.bottom
     );
   }
 
   checkCollisions() {
     for (let i = this.bullets.length - 1; i >= 0; i--) {
       const bullet = this.bullets[i];
+      const bulletArea = bullet.getPosition();
 
-      // Get player bullets
+      // Player bullets hitting enemies
       if (bullet.playerBullet) {
-        const bulletArea = bullet.getPosition();
-
         const enemies = this.getEnemies();
         for (const enemy of enemies) {
           const enemyArea = enemy.getPosition();
-          // Check if its a hit
+          // Check if it's a hit
           if (this.checkCollision(bulletArea, enemyArea)) {
             bullet.clearBullit = true;
             enemy.isDead = true;
             this.scoreSystem.updateScore();
+            break;
+          }
+        }
+      } 
+      // Enemy bullets hitting player
+      else {
+        if (this.player) {
+          const playerArea = this.player.getPosition();
+          if (this.checkCollision(bulletArea, playerArea)) {
+            bullet.clearBullit = true;
+            this.livesSystem.updateLivesDisplay();
             break;
           }
         }

@@ -15,14 +15,15 @@ export class Bullet {
 
   createElement() {
     const div = document.createElement('div');
+    const color = this.playerBullet ? '#fff' : '#ff0000';
     
     div.style.cssText = `
       position: absolute;
       width: ${this.width}px;
       height: ${this.height}px;
-      background-color: #fff;
+      background-color: ${color};
       border-radius: 2px;
-      box-shadow: 0 0 5px #fff;
+      box-shadow: 0 0 5px ${color};
     `;
     
     this.updateElementPosition(div);

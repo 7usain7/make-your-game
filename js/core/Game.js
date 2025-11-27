@@ -5,6 +5,7 @@ import { Player } from "../entities/Player.js";
 import { EntityManager } from "./EntityManager.js";
 import { ScoreSystem } from "../systems/ScoreSystem.js";
 import { LevelSystem } from "../systems/LevelSystem.js";
+import { LivesSystem } from "../systems/LivesSystem.js";
 
 export class Game {
   constructor() {
@@ -26,7 +27,10 @@ export class Game {
     this.levelSystem = new LevelSystem();
     this.levelSystem.createLevelDisplay();
 
-    this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem);
+    this.LivesSystem = new LivesSystem();
+    this.LivesSystem.createLivesDisplay();
+
+    this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem);
   }
 
   createHUDContainer() {
@@ -130,6 +134,8 @@ export class Game {
     const playerX = SETTINGS.GAME_WIDTH / 2 - 20;
     const playerY = SETTINGS.GAME_HEIGHT - 100;
     this.player = new Player(playerX, playerY, SETTINGS.PLAYER_SPEED);
+
+    this.entityManager.setPlayer(this.player);
 
     this.entityManager.createEnemyFormation();
 

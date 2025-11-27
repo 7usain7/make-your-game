@@ -78,14 +78,23 @@ export class Player {
     return true;
   }
 
-    getBulletSpawnPosition() {
+  getBulletSpawnPosition() {
     return {
       x: this.x + (this.width / 2) - 2,
       y: this.y
     };
   }
 
-  destroy() {``
+  getPosition() {
+    return {
+      left: this.x,
+      right: this.x + this.width,
+      top: this.y,
+      bottom: this.y + this.height
+    };
+  }
+
+  destroy() {
     // removeChild: remove element from DOM
     if (this.element && this.element.parentNode) {
       this.element.parentNode.removeChild(this.element);
