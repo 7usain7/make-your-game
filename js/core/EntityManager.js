@@ -23,6 +23,10 @@ export class EntityManager {
     this.onGameOver = callback;
   }
 
+  setWinCallback(callback) {
+    this.onWin = callback;
+  }
+
   createplayerBullet(x, y) {
     const bullet = new Bullet(x, y, -SETTINGS.BULLET_SPEED, true);
     this.bullets.push(bullet);
@@ -93,7 +97,7 @@ export class EntityManager {
         this.levelSystem.updateLevel();
 
         if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
-          // TODO: Display win
+          this.onWin();
           console.log("You Win!");
         } else {
           this.createEnemyFormation();

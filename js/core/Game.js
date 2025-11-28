@@ -9,6 +9,7 @@ import { LivesSystem } from "../systems/LivesSystem.js";
 import { Timer } from "../systems/Timer.js";
 import { PauseMenu } from "../ui/PauseMenu.js";
 import { MainMenu } from "../ui/MainMenu.js";
+import { GameOverMenu } from "../ui/GameOverMenu.js";
 
 
 export class Game {
@@ -47,9 +48,15 @@ export class Game {
     () => this.resume(),
     () => this.restart(),
     () => this.quitToMenu()
-);
+    );
+
+    this.gameOverMenu = new GameOverMenu(
+    () => this.restart(),
+    () => this.quitToMenu()
+    );
 
     this.entityManager.setGameOverCallback(() => this.gameOver());
+    this.entityManager.setWinCallback(() => this.win());
   }
 
   createHUDContainer() {
@@ -235,18 +242,15 @@ export class Game {
     }
   }
 
-    gameOver() {
+  gameOver() {
     console.log("GAME OVER! Final Score:", this.scoreSystem.getScore());
     this.stop();
-    const gameOverOverlay = document.createElement("div");
-    gameOverOverlay.id = "game-over-overlay";
-    
-    gameOverOverlay.innerHTML = `
-      <div>GAME OVER</div>
-      <div style="font-size:24px; margin-top:20px;">Final Score: ${this.scoreSystem.getScore()}</div>
-      <div style="font-size:24px; margin-top:20px;">Time Elapsed: ${this.Timer.getTime()}s</div>
-    `;
+    this.gameOverMenu.showGameOver(this.scoreSystem.getScore(), this.Timer.getTime());
+  }
 
-    document.body.appendChild(gameOverOverlay);
+  win() {
+    console.log("YOU WIN! Final Score:", this.scoreSystem.getScore());
+    this.stop();
+    this.gameOverMenu.showWin(this.scoreSystem.getScore(), this.Timer.getTime());
   }
 }

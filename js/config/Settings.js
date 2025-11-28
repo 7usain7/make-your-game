@@ -4,7 +4,7 @@ export const SETTINGS = {
   GAME_HEIGHT: window.innerHeight,
 
   PLAYER_SPEED: 600,
-  PLAYER_LIVES: 1,
+  PLAYER_LIVES: 3,
   PLAYER_FIRE_COOLDOWN: 0.5,
 
   BULLET_SPEED: 600,
@@ -19,5 +19,5 @@ export const SETTINGS = {
   ENEMY_DROP_DISTANCE: 20,
   ENEMY_1_SCORE_VALUE: 10,
 
-  WIN_LEVELS: 3
+  WIN_LEVELS: 4
 };
