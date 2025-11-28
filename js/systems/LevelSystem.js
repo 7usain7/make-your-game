@@ -39,6 +39,11 @@ export class LevelSystem {
     return this.level;
   }
 
+  resetLevel() {
+    this.level = 0;
+    this.updateLevel();
+  }
+
   destroy() {
     if (this.LevelDisplay && this.LevelDisplay.parentNode) {
       this.LevelDisplay.parentNode.removeChild(this.LevelDisplay);

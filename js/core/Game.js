@@ -7,9 +7,13 @@ import { ScoreSystem } from "../systems/ScoreSystem.js";
 import { LevelSystem } from "../systems/LevelSystem.js";
 import { LivesSystem } from "../systems/LivesSystem.js";
 import { Timer } from "../systems/Timer.js";
+import { PauseMenu } from "../ui/PauseMenu.js";
+import { MainMenu } from "../ui/MainMenu.js";
+
 
 export class Game {
   constructor() {
+    this.pauseKeyPressed = false;
     this.isRunning = false;
     this.isPaused = false;
     this.lastTimestamp = 0;
@@ -38,6 +42,12 @@ export class Game {
     this.LivesSystem.createLivesDisplay();
 
     this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem);
+
+    this.pauseMenu = new PauseMenu(
+    () => this.resume(),
+    () => this.restart(),
+    () => this.quitToMenu()
+);
 
     this.entityManager.setGameOverCallback(() => this.gameOver());
   }
@@ -85,6 +95,20 @@ export class Game {
       this.gameLoop(TimeStamp)
     );
 
+
+    const pauseKeyDown = this.inputHandler.isKeyPressed('Escape') || this.inputHandler.isKeyPressed('p');
+  
+    if (pauseKeyDown && !this.pauseKeyPressed) {
+      this.pauseKeyPressed = true;
+      if (this.isPaused) {
+        this.resume();
+      } else {
+        this.pause();
+      }
+    } else if (!pauseKeyDown) {
+      this.pauseKeyPressed = false;
+    }
+
     if (this.isPaused) {
       // Still loop but no update to game logic
       return;
@@ -105,20 +129,19 @@ export class Game {
     this.updateFPSDisplay();
   }
 
-  update(deltaTime) {
-    if (this.player) {
-      this.player.update(deltaTime, this.inputHandler, SETTINGS.GAME_WIDTH);
+    update(deltaTime) {
+      if (this.player) {
+        this.player.update(deltaTime, this.inputHandler, SETTINGS.GAME_WIDTH);
 
-      // Check if spacebar pressed AND player can shoot
-      if (this.inputHandler.isKeyPressed(" ") && this.player.canShoot()) {
-        if (this.player.shoot()) {
-          const spawnPos = this.player.getBulletSpawnPosition();
-          this.entityManager.createplayerBullet(spawnPos.x, spawnPos.y);
+        if (this.inputHandler.isKeyPressed(" ") && this.player.canShoot()) {
+          if (this.player.shoot()) {
+            const spawnPos = this.player.getBulletSpawnPosition();
+            this.entityManager.createplayerBullet(spawnPos.x, spawnPos.y);
+          }
         }
       }
+      this.entityManager.update(deltaTime);
     }
-    this.entityManager.update(deltaTime);
-  }
 
   render() {}
 
@@ -153,33 +176,63 @@ export class Game {
   }
 
   pause() {
+    if (!this.isRunning || this.isPaused) return;
     this.isPaused = true;
-    console.log("Game paused"); // TODO:
+    this.Timer.pause();
+    this.pauseMenu.show();
+    // console.log("Game paused");
   }
 
   resume() {
+    if (!this.isPaused) return;
+    this.pauseMenu.hide();
     this.isPaused = false;
-    this.lastTimestamp = 0; // Reset to avoid time jump
-    console.log("Game resumed"); // TODO:
+    this.lastTimestamp = 0;
+    this.Timer.start();
+    console.log("Game resumed");
   }
 
-  stop() {
+  quitToMenu() {
+    this.stop(true);
+    
+    const hud = document.getElementById("hud-container");
+    if (hud) {
+      document.body.removeChild(hud);
+    }
+
+    let game = null;
+
+    const mainMenu = new MainMenu(() => {
+        game = new Game();
+        game.start();
+      });
+  }
+
+  restart() {
+    this.stop(true);
+    
+    this.scoreSystem.resetScore();
+    this.levelSystem.resetLevel();
+    this.LivesSystem.resetLives();
+    this.Timer.reset();
+    
+    this.start();
+  }
+
+  stop(reset = false) {
     this.isRunning = false;
     if (this.animationID) {
       cancelAnimationFrame(this.animationID);
     }
     this.Timer.pause();
 
-    // if (this.player) {
-    //   this.player.destroy();
-    // }
-    // if (this.inputHandler) {
-    //   this.inputHandler.destroy();
-    // }
-
-    // this.entityManager.destroy();
-
-    console.log("Game stopped"); // TODO:
+    if (reset) {
+      if (this.player) {
+        this.player.destroy();
+        this.player = null;
+      }
+      this.entityManager.destroy();    
+    }
   }
 
     gameOver() {

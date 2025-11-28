@@ -25,4 +25,9 @@ export class LivesSystem {
   getLives() {
     return this.lives;
   }
+
+  resetLives() {
+    this.lives = SETTINGS.PLAYER_LIVES+1;
+    this.updateLivesDisplay();
+  }
 }

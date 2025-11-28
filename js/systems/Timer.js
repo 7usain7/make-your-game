@@ -62,6 +62,7 @@ export class Timer {
     if (this.onUpdate) {
       this.onUpdate("0.0");
     }
+    this.start();
   }
 
   getTime() {
