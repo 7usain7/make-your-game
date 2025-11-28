@@ -1,8 +1,12 @@
 import { Game } from './core/Game.js';
+import { MainMenu } from './ui/MainMenu.js';
 
 // Wait for page to fully load
 document.addEventListener('DOMContentLoaded', () => {
-  const game = new Game();
+  let game = null;
   
-  game.start();
+  const mainMenu = new MainMenu(() => {
+    game = new Game();
+    game.start();
+  });
 });
