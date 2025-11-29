@@ -46,6 +46,8 @@ export class Game {
 
     this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem, this.soundManager);
 
+    this.setupVisibilityHandler();
+
     this.pauseMenu = new PauseMenu(
       () => this.resume(),
       () => this.restart(),
@@ -155,6 +157,23 @@ export class Game {
 
   render() { }
 
+  setupVisibilityHandler() {
+    document.addEventListener('visibilitychange', this.handleVisibilityChange.bind(this));
+  }
+
+  handleVisibilityChange() {
+    if (document.hidden) {
+      if (this.isRunning && !this.isPaused) {
+        this.pause();
+      }
+    } else {
+      if (this.isRunning && this.isPaused) {
+        // auto-resume:
+        // this.resume();
+      }
+    }
+  }
+
   updateFPSDisplay() {
     const fps = this.fpsCounter.getFPS();
     let color = "lime";
@@ -243,14 +262,12 @@ export class Game {
   }
 
   gameOver() {
-    console.log("GAME OVER! Final Score:", this.scoreSystem.getScore());
     this.stop();
     this.gameOverMenu.showGameOver(this.scoreSystem.getScore(), this.Timer.getTime());
     this.soundManager.playSound('gameOver');
   }
 
   win() {
-    console.log("YOU WIN! Final Score:", this.scoreSystem.getScore());
     this.stop();
     this.gameOverMenu.showWin(this.scoreSystem.getScore(), this.Timer.getTime());
   }

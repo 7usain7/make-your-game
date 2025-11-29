@@ -11,7 +11,7 @@ export class EntityManager {
     this.livesSystem = livesSystem;
     this.player = null;
     this.enemyShootTimer = 0;
-    this.enemyShootInterval = (SETTINGS.ENEMY_FIRE_INTERVAL) / 1000;
+    this.baseEnemyShootInterval = SETTINGS.ENEMY_FIRE_INTERVAL / 1000;
     this.onGameOver = null;
     this.soundManager = soundManager;
   }
@@ -80,7 +80,11 @@ export class EntityManager {
     if (this.enemyFormation && this.enemyFormation.getEnemies().length > 0) {
       this.enemyShootTimer += deltaTime;
 
-      if (this.enemyShootTimer >= this.enemyShootInterval) {
+      // Calculate the current interval based on the level
+      const currentLevel = this.levelSystem.getLevel();
+      const dynamicInterval = this.baseEnemyShootInterval / currentLevel;
+
+      if (this.enemyShootTimer >= dynamicInterval) {
         this.shootRandomEnemy();
         this.enemyShootTimer = 0;
       }
@@ -100,7 +104,6 @@ export class EntityManager {
         if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
           this.levelSystem.setLevel(this.levelSystem.getLevel() - 1);
           this.onWin();
-          console.log("You Win!");
         } else {
           this.createEnemyFormation(this.levelSystem.getLevel());
         }
