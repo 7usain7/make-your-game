@@ -1,24 +1,26 @@
 import { SETTINGS } from "../config/Settings.js";
 import { Enemy } from "../entities/Enemy.js";
+
 export class EnemyFormation {
-  constructor() {
+  constructor(level) {
     this.enemies = [];
     this.direction = 1;
     this.speed = SETTINGS.ENEMY_SPEED;
     this.formationX = 0;
     this.formationY = 100; // staring y position
-
+    this.rows = SETTINGS.ENEMY_ROWS + (level - 1) * 2;
+    this.cols = SETTINGS.ENEMY_COLS + (level - 1) * 2;
     this.createFormation();
   }
 
   createFormation() {
     // Calculate starting X to center the formation
-    const formationWidth = SETTINGS.ENEMY_COLS * SETTINGS.ENEMY_SPACING_X;
+    const formationWidth = this.cols * SETTINGS.ENEMY_SPACING_X;
     this.formationX = (SETTINGS.GAME_WIDTH - formationWidth) / 2;
 
     // Create grid of enemies
-    for (let row = 0; row < SETTINGS.ENEMY_ROWS; row++) {
-      for (let col = 0; col < SETTINGS.ENEMY_COLS; col++) {
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
         // Calculate enemy position relative to formation
         const x = this.formationX + col * SETTINGS.ENEMY_SPACING_X;
         const y = this.formationY + row * SETTINGS.ENEMY_SPACING_Y;
@@ -34,7 +36,7 @@ export class EnemyFormation {
     this.formationX += this.speed * this.direction * deltaTime;
 
     // Check if formation hit screen edge
-    const formationWidth = SETTINGS.ENEMY_COLS * SETTINGS.ENEMY_SPACING_X;
+    const formationWidth = this.cols * SETTINGS.ENEMY_SPACING_X;
     const leftEdge = this.formationX;
     const rightEdge = this.formationX + formationWidth;
 
@@ -62,8 +64,8 @@ export class EnemyFormation {
     // Update each enemy position based on formation position
     let index = 0;
 
-    for (let row = 0; row < SETTINGS.ENEMY_ROWS; row++) {
-      for (let col = 0; col < SETTINGS.ENEMY_COLS; col++) {
+    for (let row = 0; row < this.rows; row++) {
+      for (let col = 0; col < this.cols; col++) {
         if (index >= this.enemies.length) break;
 
         const enemy = this.enemies[index];

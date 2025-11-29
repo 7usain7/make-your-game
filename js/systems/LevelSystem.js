@@ -39,6 +39,14 @@ export class LevelSystem {
     return this.level;
   }
 
+  setLevel(number) {
+    this.level = number;
+        if (this.LevelDisplay) {
+      this.LevelDisplay.innerHTML = `Level: ${this.level}`;
+    }
+    return this.level;    
+  }
+
   resetLevel() {
     this.level = 0;
     this.updateLevel();

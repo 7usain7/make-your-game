@@ -37,8 +37,8 @@ export class EntityManager {
     this.bullets.push(bullet);
   }
 
-  createEnemyFormation() {
-    this.enemyFormation = new EnemyFormation();
+  createEnemyFormation(level) {
+    this.enemyFormation = new EnemyFormation(level);
   }
 
   shootRandomEnemy() {
@@ -97,10 +97,11 @@ export class EntityManager {
         this.levelSystem.updateLevel();
 
         if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
+          this.levelSystem.setLevel(this.levelSystem.getLevel()-1);
           this.onWin();
           console.log("You Win!");
         } else {
-          this.createEnemyFormation();
+          this.createEnemyFormation(this.levelSystem.getLevel());
         }
       }
     }

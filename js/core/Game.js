@@ -176,7 +176,7 @@ export class Game {
 
     this.entityManager.setPlayer(this.player);
 
-    this.entityManager.createEnemyFormation();
+    this.entityManager.createEnemyFormation(this.levelSystem.getLevel());
 
     // Start the game loop
     this.gameLoop(0);
@@ -187,7 +187,6 @@ export class Game {
     this.isPaused = true;
     this.Timer.pause();
     this.pauseMenu.show();
-    // console.log("Game paused");
   }
 
   resume() {
@@ -196,7 +195,6 @@ export class Game {
     this.isPaused = false;
     this.lastTimestamp = 0;
     this.Timer.start();
-    console.log("Game resumed");
   }
 
   quitToMenu() {
