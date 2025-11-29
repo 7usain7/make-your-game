@@ -5,7 +5,7 @@ export class Enemy {
     this.width = 40;
     this.height = 30;
     this.isDead = false;
-    
+
     this.element = this.createElement();
     document.getElementById("game-container").appendChild(this.element);
   }
@@ -13,19 +13,16 @@ export class Enemy {
   createElement() {
     const div = document.createElement("div");
     div.className = "enemy";
-    
+
     div.style.cssText = `
       position: absolute;
       width: ${this.width}px;
       height: ${this.height}px;
-      background-color: #ff0000;
-      border-radius: 5px;
-      box-shadow: 0 0 10px #ff0000;
       will-change: transform;
     `;
-    
+
     this.updateElementPosition(div);
-    
+
     return div;
   }
 

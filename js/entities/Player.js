@@ -5,30 +5,28 @@ export class Player {
     this.x = x;
     this.y = y;
     this.speed = speed;
-    this.width = 40;
-    this.height = 30;
+    this.width = 50;
+    this.height = 35;
     this.shootCoolDown = 0;
-    
+
     this.element = this.createElement();
-    
+
     document.getElementById('game-container').appendChild(this.element);
   }
 
   createElement() {
     const div = document.createElement('div');
     div.className = 'player';
-    
+
     div.style.cssText = `
       position: absolute;
       width: ${this.width}px;
       height: ${this.height}px;
-      background-color: #00ff00;
-      border-radius: 5px 5px 0 0;
     `;
-    
+
     // Set initial position
     this.updateElementPosition(div);
-    
+
     return div;
   }
 
@@ -38,18 +36,18 @@ export class Player {
 
   update(deltaTime, inputHandler, gameWidth) {
     let moved = false;
-    
+
     // Make the speed the same for any FPS
     if (inputHandler.isKeyPressed('ArrowLeft') || (inputHandler.isKeyPressed('a'))) {
       this.x -= this.speed * deltaTime;
       moved = true;
     }
-    
+
     if (inputHandler.isKeyPressed('ArrowRight') || (inputHandler.isKeyPressed('d'))) {
       this.x += this.speed * deltaTime;
       moved = true;
     }
-    
+
     // Keeps player on screen
     this.x = Math.max(0, Math.min(this.x, gameWidth - this.width));
 
@@ -57,7 +55,7 @@ export class Player {
     if (this.shootCoolDown > 0) {
       this.shootCoolDown -= deltaTime;
     }
-    
+
     // Only update DOM if player moved
     if (moved) {
       this.updateElementPosition();
@@ -74,7 +72,7 @@ export class Player {
     }
 
     this.shootCoolDown = SETTINGS.PLAYER_FIRE_COOLDOWN;
-    
+
     return true;
   }
 

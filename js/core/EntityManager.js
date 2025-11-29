@@ -3,7 +3,7 @@ import { SETTINGS } from "../config/Settings.js";
 import { EnemyFormation } from "../systems/EnemyFormation.js";
 
 export class EntityManager {
-  constructor(scoreSystem, levelSystem, livesSystem) {
+  constructor(scoreSystem, levelSystem, livesSystem, soundManager) {
     this.bullets = [];
     this.enemyFormation = null;
     this.scoreSystem = scoreSystem;
@@ -13,6 +13,7 @@ export class EntityManager {
     this.enemyShootTimer = 0;
     this.enemyShootInterval = (SETTINGS.ENEMY_FIRE_INTERVAL) / 1000;
     this.onGameOver = null;
+    this.soundManager = soundManager;
   }
 
   setPlayer(player) {
@@ -46,7 +47,7 @@ export class EntityManager {
       return;
     }
 
-    const enemies = this.enemyFormation.getEnemies();    
+    const enemies = this.enemyFormation.getEnemies();
     if (enemies.length === 0) return;
 
     // Select a random enemy
@@ -97,7 +98,7 @@ export class EntityManager {
         this.levelSystem.updateLevel();
 
         if (SETTINGS.WIN_LEVELS == this.levelSystem.getLevel()) {
-          this.levelSystem.setLevel(this.levelSystem.getLevel()-1);
+          this.levelSystem.setLevel(this.levelSystem.getLevel() - 1);
           this.onWin();
           console.log("You Win!");
         } else {
@@ -137,17 +138,19 @@ export class EntityManager {
           if (this.checkCollision(bulletArea, enemyArea)) {
             bullet.clearBullit = true;
             enemy.isDead = true;
+            if (this.soundManager) this.soundManager.playSound('hit');
             this.scoreSystem.updateScore();
             break;
           }
         }
-      } 
+      }
       // Enemy bullets hitting player
       else {
         if (this.player) {
           const playerArea = this.player.getPosition();
           if (this.checkCollision(bulletArea, playerArea)) {
             bullet.clearBullit = true;
+            if (this.soundManager) this.soundManager.playSound('playerHit');
             this.livesSystem.updateLivesDisplay(1);
             if (this.livesSystem && this.livesSystem.getLives() === 0) {
               if (this.onGameOver) {
@@ -164,6 +167,7 @@ export class EntityManager {
       const enemyArea = enemy.getPosition();
       if (this.checkCollision(enemyArea, this.player.getPosition())) {
         // Enemy collided with player
+        if (this.soundManager) this.soundManager.playSound('playerHit');
         this.livesSystem.updateLivesDisplay(this.livesSystem.getLives());
         if (this.livesSystem && this.livesSystem.getLives() === 0) {
           if (this.onGameOver) {

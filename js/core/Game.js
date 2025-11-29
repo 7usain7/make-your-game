@@ -10,7 +10,7 @@ import { Timer } from "../systems/Timer.js";
 import { PauseMenu } from "../ui/PauseMenu.js";
 import { MainMenu } from "../ui/MainMenu.js";
 import { GameOverMenu } from "../ui/GameOverMenu.js";
-
+import { SoundManager } from "../utils/SoundManager.js";
 
 export class Game {
   constructor() {
@@ -24,13 +24,13 @@ export class Game {
     this.inputHandler = new InputHandler();
     this.player = null;
 
-    
+
     this.createHUDContainer();
 
     this.Timer = new Timer();
     this.Timer.createTimerDisplay();
     this.Timer.start();
-    
+
     this.createFPSDisplay();
 
     this.scoreSystem = new ScoreSystem();
@@ -42,17 +42,19 @@ export class Game {
     this.LivesSystem = new LivesSystem();
     this.LivesSystem.createLivesDisplay();
 
-    this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem);
+    this.soundManager = new SoundManager();
+
+    this.entityManager = new EntityManager(this.scoreSystem, this.levelSystem, this.LivesSystem, this.soundManager);
 
     this.pauseMenu = new PauseMenu(
-    () => this.resume(),
-    () => this.restart(),
-    () => this.quitToMenu()
+      () => this.resume(),
+      () => this.restart(),
+      () => this.quitToMenu()
     );
 
     this.gameOverMenu = new GameOverMenu(
-    () => this.restart(),
-    () => this.quitToMenu()
+      () => this.restart(),
+      () => this.quitToMenu()
     );
 
     this.entityManager.setGameOverCallback(() => this.gameOver());
@@ -104,7 +106,7 @@ export class Game {
 
 
     const pauseKeyDown = this.inputHandler.isKeyPressed('Escape') || this.inputHandler.isKeyPressed('p');
-  
+
     if (pauseKeyDown && !this.pauseKeyPressed) {
       this.pauseKeyPressed = true;
       if (this.isPaused) {
@@ -136,21 +138,22 @@ export class Game {
     this.updateFPSDisplay();
   }
 
-    update(deltaTime) {
-      if (this.player) {
-        this.player.update(deltaTime, this.inputHandler, SETTINGS.GAME_WIDTH);
+  update(deltaTime) {
+    if (this.player) {
+      this.player.update(deltaTime, this.inputHandler, SETTINGS.GAME_WIDTH);
 
-        if (this.inputHandler.isKeyPressed(" ") && this.player.canShoot()) {
-          if (this.player.shoot()) {
-            const spawnPos = this.player.getBulletSpawnPosition();
-            this.entityManager.createplayerBullet(spawnPos.x, spawnPos.y);
-          }
+      if (this.inputHandler.isKeyPressed(" ") && this.player.canShoot()) {
+        if (this.player.shoot()) {
+          const spawnPos = this.player.getBulletSpawnPosition();
+          this.entityManager.createplayerBullet(spawnPos.x, spawnPos.y);
+          this.soundManager.playSound('playerShoot');
         }
       }
-      this.entityManager.update(deltaTime);
     }
+    this.entityManager.update(deltaTime);
+  }
 
-  render() {}
+  render() { }
 
   updateFPSDisplay() {
     const fps = this.fpsCounter.getFPS();
@@ -177,7 +180,6 @@ export class Game {
     this.entityManager.setPlayer(this.player);
 
     this.entityManager.createEnemyFormation(this.levelSystem.getLevel());
-
     // Start the game loop
     this.gameLoop(0);
   }
@@ -199,7 +201,7 @@ export class Game {
 
   quitToMenu() {
     this.stop(true);
-    
+
     const hud = document.getElementById("hud-container");
     if (hud) {
       document.body.removeChild(hud);
@@ -208,19 +210,19 @@ export class Game {
     let game = null;
 
     const mainMenu = new MainMenu(() => {
-        game = new Game();
-        game.start();
-      });
+      game = new Game();
+      game.start();
+    });
   }
 
   restart() {
     this.stop(true);
-    
+
     this.scoreSystem.resetScore();
     this.levelSystem.resetLevel();
     this.LivesSystem.resetLives();
     this.Timer.reset();
-    
+
     this.start();
   }
 
@@ -236,7 +238,7 @@ export class Game {
         this.player.destroy();
         this.player = null;
       }
-      this.entityManager.destroy();    
+      this.entityManager.destroy();
     }
   }
 
@@ -244,11 +246,19 @@ export class Game {
     console.log("GAME OVER! Final Score:", this.scoreSystem.getScore());
     this.stop();
     this.gameOverMenu.showGameOver(this.scoreSystem.getScore(), this.Timer.getTime());
+    this.soundManager.playSound('gameOver');
   }
 
   win() {
     console.log("YOU WIN! Final Score:", this.scoreSystem.getScore());
     this.stop();
     this.gameOverMenu.showWin(this.scoreSystem.getScore(), this.Timer.getTime());
+  }
+
+  async initSounds() {
+    await this.soundManager.loadSound('playerShoot', '../../assets/sounds/shoot.wav');
+    await this.soundManager.loadSound('playerHit', '../../assets/sounds/explosion.wav');
+    await this.soundManager.loadSound('hit', '../../assets/sounds/falling-hit.wav');
+    await this.soundManager.loadSound('gameOver', '../../assets/sounds/game-over.wav', 0.8);
   }
 }
