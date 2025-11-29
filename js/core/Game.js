@@ -24,6 +24,7 @@ export class Game {
     this.inputHandler = new InputHandler();
     this.player = null;
 
+    window.addEventListener("resize", () => this.handleResize());
 
     this.createHUDContainer();
 
@@ -105,7 +106,6 @@ export class Game {
     this.animationID = requestAnimationFrame((TimeStamp) =>
       this.gameLoop(TimeStamp)
     );
-
 
     const pauseKeyDown = this.inputHandler.isKeyPressed('Escape') || this.inputHandler.isKeyPressed('p');
 
@@ -277,5 +277,38 @@ export class Game {
     await this.soundManager.loadSound('playerHit', '../../assets/sounds/explosion.wav');
     await this.soundManager.loadSound('hit', '../../assets/sounds/falling-hit.wav');
     await this.soundManager.loadSound('gameOver', '../../assets/sounds/game-over.wav', 0.8);
+  }
+
+  handleResize() {
+    const oldWidth = SETTINGS.GAME_WIDTH;
+    const oldHeight = SETTINGS.GAME_HEIGHT;
+
+    // Update SETTINGS with new dimensions
+    SETTINGS.GAME_WIDTH = window.innerWidth;
+    SETTINGS.GAME_HEIGHT = window.innerHeight;
+
+    if (!this.isRunning) return;
+
+    // Reposition player to maintain relative position
+    if (this.player) {
+      const playerXPercent = this.player.x / oldWidth;
+      this.player.x = playerXPercent * SETTINGS.GAME_WIDTH;
+      const distanceFromBottom = oldHeight - this.player.y;
+      this.player.y = SETTINGS.GAME_HEIGHT - distanceFromBottom;
+
+      this.player.x = Math.max(0, Math.min(this.player.x, SETTINGS.GAME_WIDTH - this.player.width));
+      this.player.y = Math.max(0, Math.min(this.player.y, SETTINGS.GAME_HEIGHT - this.player.height));
+
+      this.player.updateElementPosition();
+    }
+
+    // Reposition enemy formation to stay centered
+    if (this.entityManager.enemyFormation) {
+      const formation = this.entityManager.enemyFormation;
+      const formationWidth = formation.cols * SETTINGS.ENEMY_SPACING_X;
+      formation.formationX = (SETTINGS.GAME_WIDTH - formationWidth) / 2;
+
+      formation.updateEnemyPositions();
+    }
   }
 }
