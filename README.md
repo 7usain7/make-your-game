@@ -1,58 +1,101 @@
 # make-your-game
 
-# To do:
-- main menu
-- pause menu with restart and continue
-- stopwatch timer, lives (health) ✅
-- Ensure 60 fps performance ✅
+Space Invaders: a fast-paced, classic arcade-style game built using plain JavaScript, HTML, and CSS
 
+## How to Play
 
+- Move: Use the Left and Right Arrow Keys OR "a" and "d" to move horizontally.
+- Shoot: Press "Spacebar" to fire.
+- Pause: Press Esc or P to pause the game.
+
+## Game Mechanics & Systems
+
+#### Score System
+
+- Destroying a single enemy awards you 10 points.
+
+#### Level System
+
+The game gets progressively harder with each level:
+
+- Enemy Count: The number of rows and columns of enemies increases.
+- Enemy Firing Rate: The enemys shots cooldown decreases (enemies shoot faster) as the level number increases.
+
+## How to Run
+
+1. Using Live Server
+
+- Open the project folder in VS Code
+- Right-click on index.html
+- Choose "Open with Live Server"
+
+2. Use npx http-server
+
+- `npm install http-server --save-dev`
+
+- `npx http-server`
+
+## Team Members
+
+- Ali Hussain #alimadan
+- Hussain Abdulrasool #habdulras
 
 # Project Files Structure:
+
 ```
 space-invaders/
 │
-├── index.html                 # Main HTML file
+├── index.html
 │
 ├── styles/
-│   ├── main.css              # Main styles
-│   ├── hud.css               # HUD/UI styles
-│   ├── entities.css          # Entity-specific styles
-│   └── menus.css             # Menu screens styles
+│   ├── main.css
+│   ├── hud.css
+│   ├── entities.css
+│   └── menus.css
 │
 ├── js/
 │   │
-│   ├── main.js               # Entry point, initializes game
+│   ├── main.js
 │   │
-│   ├── core/                 # Game Engine Core
-│   │   ├── Game.js           # Main game class & loop
-│   │   ├── InputHandler.js   # Keyboard input management
-│   │   ├── EntityManager.js  # Manages all entities
-│   │   └── StateManager.js   # Game state management
+│   ├── config/
+│   │   └── Settings.js
 │   │
-│   ├── entities/             # Game Objects
-│   │   ├── Player.js         # Player ship
-│   │   ├── Enemy.js          # Enemy invaders
-│   │   └── Bullet.js         # Projectiles
+│   ├── core/
+│   │   ├── Game.js
+│   │   ├── InputHandler.js
+│   │   ├── EntityManager.js
+│   │   └── StateManager.js
 │   │
-│   ├── systems/              # Game Systems
-│   │   ├── EnemyFormation.js # Enemy grid movement
-│   │   ├── ScoreSystem.js    # Score tracking & display
-│   │   ├── LivesSystem.js    # Lives management
-│   │   └── LevelSystem.js    # Level progression
+│   ├── entities/
+│   │   ├── Player.js
+│   │   ├── Enemy.js
+│   │   └── Bullet.js
 │   │
-│   ├── ui/                   # User Interface
-│   │   └── HUD.js            # Heads-up display
+│   ├── systems/
+│   │   ├── EnemyFormation.js
+│   │   ├── LevelSystem.js
+│   │   ├── LivesSystem.js
+│   │   ├── ScoreSystem.js
+│   │   └── Timer.js
 │   │
-│   ├── utils/                # Utilities
-│   │   └─ FPS.js            # FPS counter & profiling
+│   ├── ui/
+│   │   ├── GameOverMenu.js
+│   │   ├── MainMenu.js
+│   │   └── PauseMenu.js
 │   │
-│   └── config/               # Configuration
-│       └── Settings.js       # Game settings
+│   └── utils/
+│       ├── FPS.js
+│       └── SoundManager.js
 │
-├── assets/                   # Game Assets
-│   └── sounds/               # Sound effects
+├── assets/
+│   ├── favico.png
+│   └── sounds/
+│       ├── explosion.wav
+│       ├── falling-hit.wav
+│       ├── game-over.wav
+│       ├── invaderkilled.wav
+│       └── shoot.wav
 │
-└── README.md                 # Project readme
+└── README.md
 
 ```
