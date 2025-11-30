@@ -68,11 +68,7 @@ export class PauseMenu {
     this.menuContainer.style.display = "none";
     
     if (this.resumeCallback) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          this.resumeCallback();
-        });
-      });
+      this.resumeCallback();
     }
   
   }
