@@ -5,9 +5,7 @@ export class Enemy {
     this.width = 40;
     this.height = 30;
     this.isDead = false;
-
-    this.element = this.createElement();
-    document.getElementById("game-container").appendChild(this.element);
+    this.element = null; // Will be created by formation
   }
 
   createElement() {
@@ -18,22 +16,20 @@ export class Enemy {
       position: absolute;
       width: ${this.width}px;
       height: ${this.height}px;
-      will-change: transform;
+      left: ${this.x}px;
+      top: ${this.y}px;
     `;
 
-    this.updateElementPosition(div);
-
     return div;
-  }
-
-  updateElementPosition(element = this.element) {
-    element.style.transform = `translate(${this.x}px, ${this.y}px)`;
   }
 
   updatePosition(newX, newY) {
     this.x = newX;
     this.y = newY;
-    this.updateElementPosition();
+    if (this.element) {
+      this.element.style.left = `${this.x}px`;
+      this.element.style.top = `${this.y}px`;
+    }
   }
 
   getPosition() {
@@ -48,6 +44,7 @@ export class Enemy {
   destroy() {
     if (this.element && this.element.parentNode) {
       this.element.parentNode.removeChild(this.element);
+      this.element = null;
     }
   }
 }

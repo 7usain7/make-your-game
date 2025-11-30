@@ -26,14 +26,12 @@ export class MainMenu {
     const startButton = document.createElement("button");
     startButton.innerText = "Start Game";
 
-    startButton.onmouseover = () => {
-      startButton.style.backgroundColor = "#00cc00";
-      startButton.style.transform = "scale(1.1)";
-    };
-    startButton.onmouseout = () => {
-      startButton.style.backgroundColor = "#00ff00";
-      startButton.style.transform = "scale(1)";
-    };
+    // startButton.onmouseover = () => {
+    //   startButton.style.backgroundColor = "#00cc00";
+    // };
+    // startButton.onmouseout = () => {
+    //   startButton.style.backgroundColor = "#00ff00";
+    // };
     startButton.onclick = () => this.startGame();
     this.menuContainer.appendChild(startButton);
 

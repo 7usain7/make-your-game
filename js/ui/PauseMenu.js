@@ -4,14 +4,17 @@ export class PauseMenu {
     this.restartCallback = restartCallback;
     this.quitCallback = quitCallback;
     this.menuContainer = null;
+    this.isVisible = false;
+    
+    this.createMenu();
   }
 
-  show() {
-    if (this.menuContainer) return;
-
+  createMenu() {
     this.menuContainer = document.createElement("div");
     this.menuContainer.id = "pause-menu-container";
-
+    
+    this.menuContainer.style.display = "none";
+    this.menuContainer.style.opacity = "0";
 
     const title = document.createElement("h1");
     title.innerText = "PAUSED";
@@ -42,11 +45,28 @@ export class PauseMenu {
     document.body.appendChild(this.menuContainer);
   }
 
+  show() {
+    if (this.isVisible) return;
+    this.isVisible = true;
+
+    this.menuContainer.style.display = "flex";
+    
+    this.menuContainer.offsetHeight;
+    
+    requestAnimationFrame(() => {
+      this.menuContainer.style.opacity = "1";
+    });
+  }
+
   hide() {
-    if (this.menuContainer && this.menuContainer.parentNode) {
-      document.body.removeChild(this.menuContainer);
-      this.menuContainer = null;
-    }
+    if (!this.isVisible) return;
+    this.isVisible = false;
+
+    this.menuContainer.style.opacity = "0";
+    
+    setTimeout(() => {
+      this.menuContainer.style.display = "none";
+    }, 300);
   }
 
   createButton(text, color, onClick) {

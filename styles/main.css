@@ -100,102 +100,6 @@ body {
   background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
 }
 
-/* Animated stars background */
-#game-container::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
-    radial-gradient(2px 2px at 60px 70px, #fff, transparent),
-    radial-gradient(1px 1px at 50px 50px, #ddd, transparent),
-    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
-    radial-gradient(2px 2px at 90px 10px, #eee, transparent),
-    radial-gradient(1px 1px at 160px 120px, #ddd, transparent);
-  background-repeat: repeat;
-  background-size: 200px 200px;
-  animation: starScroll 200s linear infinite;
-  opacity: 0.8;
-  z-index: 1;
-}
-
-/* Stars layer for depth */
-#game-container::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(1px 1px at 40px 60px, #fff, transparent),
-    radial-gradient(1px 1px at 110px 90px, #eee, transparent),
-    radial-gradient(1px 1px at 170px 30px, #fff, transparent);
-  background-repeat: repeat;
-  background-size: 250px 250px;
-  animation: starScroll 120s linear infinite;
-  opacity: 0.5;
-  z-index: 2;
-}
-
-@keyframes starScroll {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(200px);
-  }
-}
-
-/* Planets */
-.space-planet {
-  position: absolute;
-  border-radius: 50%;
-  z-index: 3;
-  opacity: 0.7;
-  animation: floatPlanet 60s ease-in-out infinite;
-}
-
-.planet-1 {
-  width: 120px;
-  height: 120px;
-  background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a);
-  box-shadow: 0 0 40px rgba(255, 107, 107, 0.4);
-  top: 10%;
-  right: 5%;
-}
-
-.planet-2 {
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle at 40% 40%, #4dabf7, #1971c2);
-  box-shadow: 0 0 30px rgba(77, 171, 247, 0.3);
-  bottom: 20%;
-  left: 8%;
-  animation-delay: -20s;
-}
-
-.planet-3 {
-  width: 60px;
-  height: 60px;
-  background: radial-gradient(circle at 35% 35%, #ffd43b, #fab005);
-  box-shadow: 0 0 25px rgba(255, 212, 59, 0.3);
-  top: 40%;
-  left: 15%;
-  animation-delay: -40s;
-}
-
-@keyframes floatPlanet {
-  0%,
-  100% {
-    transform: translateY(0) translateX(0);
-  }
-  50% {
-    transform: translateY(-20px) translateX(10px);
-  }
-}
-
 /* HUD Container */
 .hud-container {
   position: fixed;
@@ -206,7 +110,6 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 15px 20px;
-  z-index: 9999;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent);
   pointer-events: none;
 }
@@ -230,12 +133,12 @@ body {
   font-size: 18px;
   padding: 8px 15px;
   border-radius: 5px;
-  backdrop-filter: blur(5px);
 }
 
 #fps-counter {
   color: lime;
   text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+  display: none;
 }
 
 #score-counter {
@@ -276,7 +179,6 @@ body {
   position: absolute;
   top: 5px;
   left: 50%;
-  transform: translateX(-50%);
   width: 60%;
   height: 60%;
   background: radial-gradient(circle at top, #99ccff 0%, #0055aa 100%);
@@ -294,7 +196,6 @@ body {
   height: 8px;
   background: linear-gradient(to bottom, #ff9900 0%, #ff0000 70%);
   border-radius: 3px;
-  filter: blur(1px);
 }
 
 .enemy {
@@ -326,7 +227,6 @@ body {
   position: absolute;
   top: -8px;
   left: 50%;
-  transform: translateX(-50%);
   width: 0;
   height: 0;
   border-left: 6px solid transparent;
@@ -336,7 +236,6 @@ body {
 
 .bullet {
   position: absolute;
-  z-index: 14;
 }
 
 #game-over-overlay {
@@ -440,22 +339,18 @@ body {
   min-width: 250px;
 }
 
-.menu-button:hover {
-  transform: scale(1.1);
-}
-
 .menu-button.restart-btn {
   background-color: #00ff00;
 }
 
-.menu-button.restart-btn:hover {
+/* .menu-button.restart-btn:hover {
   box-shadow: 0 0 20px #00ff00;
-}
+} */
 
 .menu-button.quit-btn {
   background-color: #ff0000;
 }
 
-.menu-button.quit-btn:hover {
+/* .menu-button.quit-btn:hover {
   box-shadow: 0 0 20px #ff0000;
-}
+} */
