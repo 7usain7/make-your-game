@@ -102,7 +102,6 @@ body {
 
 /* Animated stars background */
 #game-container {
-  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -126,7 +125,7 @@ body {
     transform: translateY(0);
   }
   to {
-    transform: translateY(200px);
+    transform: translateY(1px);
   }
 }
 
@@ -199,7 +198,6 @@ body {
   border-radius: 10px 10px 5px 5px;
   border: 2px solid #666666;
   box-shadow: 0 0 12px rgba(150, 150, 150, 0.7);
-  position: relative;
   overflow: hidden;
 }
 
