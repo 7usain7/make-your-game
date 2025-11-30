@@ -28,6 +28,14 @@ export class GameOverMenu {
     const restartButton = document.createElement("button");
     restartButton.className = "menu-button restart-btn";
     restartButton.innerText = "Restart";
+
+    restartButton.onmouseover = () => {
+      restartButton.style.backgroundColor = "#00cc00";
+    }
+    restartButton.onmouseout = () => {
+      restartButton.style.backgroundColor = "#00ff00";
+    }
+
     restartButton.onclick = () => {
       document.body.removeChild(overlay);
       this.restartCallback();
@@ -37,6 +45,14 @@ export class GameOverMenu {
     const quitButton = document.createElement("button");
     quitButton.className = "menu-button quit-btn";
     quitButton.innerText = "Quit to Menu";
+
+    quitButton.onmouseover = () => {
+      quitButton.style.backgroundColor = "#cc0000";
+    }
+    quitButton.onmouseout = () => {
+      quitButton.style.backgroundColor = "#ff0000";
+    }
+
     quitButton.onclick = () => {
       document.body.removeChild(overlay);
       this.quitCallback();
@@ -76,6 +92,14 @@ export class GameOverMenu {
     const restartButton = document.createElement("button");
     restartButton.className = "menu-button restart-btn";
     restartButton.innerText = "Play Again";
+
+    restartButton.onmouseover = () => {
+      restartButton.style.backgroundColor = "#00cc00";
+    }
+    restartButton.onmouseout = () => {
+      restartButton.style.backgroundColor = "#00ff00";
+    }
+
     restartButton.onclick = () => {
       document.body.removeChild(overlay);
       this.restartCallback();
@@ -85,6 +109,14 @@ export class GameOverMenu {
     const quitButton = document.createElement("button");
     quitButton.className = "menu-button quit-btn";
     quitButton.innerText = "Quit to Menu";
+
+    quitButton.onmouseover = () => {
+      quitButton.style.backgroundColor = "#cc0000";
+    }
+    quitButton.onmouseout = () => {
+      quitButton.style.backgroundColor = "#ff0000";
+    }
+
     quitButton.onclick = () => {
       document.body.removeChild(overlay);
       this.quitCallback();

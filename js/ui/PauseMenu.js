@@ -6,10 +6,10 @@ export class PauseMenu {
     this.menuContainer = null;
     this.isVisible = false;
     
-    this.createMenu();
+    this.createMenuOnce();
   }
 
-  createMenu() {
+  createMenuOnce() {
     this.menuContainer = document.createElement("div");
     this.menuContainer.id = "pause-menu-container";
     
@@ -25,23 +25,24 @@ export class PauseMenu {
 
     const resumeButton = this.createButton("Resume", "#00ff00", () => {
       this.hide();
-      this.resumeCallback();
     });
     buttonContainer.appendChild(resumeButton);
 
     const restartButton = this.createButton("Restart", "#ffaa00", () => {
       this.hide();
-      this.restartCallback();
+      // Defer callback to prevent blocking
+      requestAnimationFrame(() => this.restartCallback());
     });
     buttonContainer.appendChild(restartButton);
 
     const quitButton = this.createButton("Quit to Menu", "#ff0000", () => {
       this.hide();
-      this.quitCallback();
+      requestAnimationFrame(() => this.quitCallback());
     });
     buttonContainer.appendChild(quitButton);
 
     this.menuContainer.appendChild(buttonContainer);
+    
     document.body.appendChild(this.menuContainer);
   }
 
@@ -49,12 +50,12 @@ export class PauseMenu {
     if (this.isVisible) return;
     this.isVisible = true;
 
-    this.menuContainer.style.display = "flex";
-    
-    this.menuContainer.offsetHeight;
-    
     requestAnimationFrame(() => {
-      this.menuContainer.style.opacity = "1";
+      this.menuContainer.style.display = "flex";
+      
+      requestAnimationFrame(() => {
+        this.menuContainer.style.opacity = "1";
+      });
     });
   }
 
@@ -64,9 +65,16 @@ export class PauseMenu {
 
     this.menuContainer.style.opacity = "0";
     
-    setTimeout(() => {
-      this.menuContainer.style.display = "none";
-    }, 300);
+    this.menuContainer.style.display = "none";
+    
+    if (this.resumeCallback) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          this.resumeCallback();
+        });
+      });
+    }
+  
   }
 
   createButton(text, color, onClick) {
@@ -75,12 +83,10 @@ export class PauseMenu {
     button.style.backgroundColor = color;
     
     button.onmouseover = () => {
-      button.style.transform = "scale(1.1)";
       button.style.boxShadow = `0 0 20px ${color}`;
     };
     
     button.onmouseout = () => {
-      button.style.transform = "scale(1)";
       button.style.boxShadow = "none";
     };
     

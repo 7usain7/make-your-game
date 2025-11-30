@@ -20,8 +20,6 @@ export class ScoreSystem {
       position: fixed;
       top: 15px;
       left: 50%;
-      transform: translateX(-50%);
-      z-index: 9999;
     `;
       document.body.appendChild(this.scoreDisplay);
     }
