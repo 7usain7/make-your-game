@@ -203,30 +203,6 @@ body {
   overflow: hidden;
 }
 
-.player::before {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  width: 60%;
-  height: 60%;
-  background: radial-gradient(circle at top, #99ccff 0%, #0055aa 100%);
-  border-radius: 5px 5px 20px 20px;
-  border: 1px solid #003366;
-  z-index: 1;
-}
-
-.player::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 10%;
-  width: 15px;
-  height: 8px;
-  background: linear-gradient(to bottom, #ff9900 0%, #ff0000 70%);
-  border-radius: 3px;
-}
-
 .enemy {
   background: linear-gradient(
     to bottom,
