@@ -11,7 +11,8 @@ export class Player {
 
     this.element = this.createElement();
 
-    document.getElementById('game-container').appendChild(this.element);
+    const container = document.getElementById('entities-container') || document.getElementById('game-container');
+    container.appendChild(this.element);
   }
 
   createElement() {

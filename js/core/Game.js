@@ -24,6 +24,8 @@ export class Game {
     this.inputHandler = new InputHandler();
     this.player = null;
 
+    this.createGameLayers();
+
     window.addEventListener("resize", () => this.handleResize());
 
     this.createHUDContainer();
@@ -62,6 +64,24 @@ export class Game {
 
     this.entityManager.setGameOverCallback(() => this.gameOver());
     this.entityManager.setWinCallback(() => this.win());
+  }
+
+  createGameLayers() {
+    // Create a single container for all game entities (single layer)
+    if (!document.getElementById("entities-container")) {
+      const entitiesContainer = document.createElement("div");
+      entitiesContainer.id = "entities-container";
+      entitiesContainer.style.cssText = `
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        will-change: transform;
+      `;
+      this.gameContainer.appendChild(entitiesContainer);
+    }
   }
 
   createHUDContainer() {

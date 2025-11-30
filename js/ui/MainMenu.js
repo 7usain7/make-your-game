@@ -21,18 +21,16 @@ export class MainMenu {
                             Use arrow keys to move and spacebar to shoot.   
                             Enemies get faster with each level. Good luck!`;
     this.menuContainer.appendChild(description);
-    
+
 
     const startButton = document.createElement("button");
     startButton.innerText = "Start Game";
 
     startButton.onmouseover = () => {
-      startButton.style.backgroundColor = "#00cc00";
-      startButton.style.transform = "scale(1.1)";
+      startButton.style.filter = "brightness(0.6)";
     };
     startButton.onmouseout = () => {
-      startButton.style.backgroundColor = "#00ff00";
-      startButton.style.transform = "scale(1)";
+      startButton.style.filter = "brightness(1)";
     };
     startButton.onclick = () => this.startGame();
     this.menuContainer.appendChild(startButton);

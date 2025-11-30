@@ -7,7 +7,8 @@ export class Enemy {
     this.isDead = false;
 
     this.element = this.createElement();
-    document.getElementById("game-container").appendChild(this.element);
+    const container = document.getElementById("entities-container") || document.getElementById("game-container");
+    container.appendChild(this.element);
   }
 
   createElement() {
@@ -15,10 +16,8 @@ export class Enemy {
     div.className = "enemy";
 
     div.style.cssText = `
-      position: absolute;
       width: ${this.width}px;
       height: ${this.height}px;
-      will-change: transform;
     `;
 
     this.updateElementPosition(div);

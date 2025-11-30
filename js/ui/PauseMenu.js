@@ -53,15 +53,14 @@ export class PauseMenu {
     const button = document.createElement("button");
     button.innerText = text;
     button.style.backgroundColor = color;
+    button.className = "pause-menu-btn";
     
     button.onmouseover = () => {
-      button.style.transform = "scale(1.1)";
-      button.style.boxShadow = `0 0 20px ${color}`;
+      button.style.filter = "brightness(0.6)";
     };
     
     button.onmouseout = () => {
-      button.style.transform = "scale(1)";
-      button.style.boxShadow = "none";
+      button.style.filter = "brightness(1)";
     };
     
     button.onclick = onClick;
