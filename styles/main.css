@@ -100,9 +100,40 @@ body {
   background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
 }
 
+/* Animated stars background */
+#game-container {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+    radial-gradient(2px 2px at 60px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 50px 50px, #ddd, transparent),
+    radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 90px 10px, #eee, transparent),
+    radial-gradient(1px 1px at 160px 120px, #ddd, transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: starScroll 200s linear infinite;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+@keyframes starScroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(200px);
+  }
+}
+
+
 /* HUD Container */
-.hud-container {
-  position: fixed;
+#hud-container {
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
@@ -138,7 +169,6 @@ body {
 #fps-counter {
   color: lime;
   text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
-  display: none;
 }
 
 #score-counter {
@@ -339,11 +369,19 @@ body {
   min-width: 250px;
 }
 
+
 .menu-button.restart-btn {
   background-color: #00ff00;
+}
+
+.menu-button.restart-btn:hover {
+  box-shadow: 0 0 20px #00ff00;
 }
 
 .menu-button.quit-btn {
   background-color: #ff0000;
 }
 
+.menu-button.quit-btn:hover {
+  box-shadow: 0 0 20px #ff0000;
+}
