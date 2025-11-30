@@ -7,7 +7,7 @@ export class EnemyFormation {
     this.direction = 1;
     this.speed = SETTINGS.ENEMY_SPEED;
     this.formationX = 0;
-    this.formationY = 100;
+    this.formationY = 100; // staring y position
     this.rows = SETTINGS.ENEMY_ROWS + (level - 1) * 2;
     this.cols = SETTINGS.ENEMY_COLS + (level - 1) * 2;
     
@@ -33,13 +33,16 @@ export class EnemyFormation {
   }
 
   createFormation() {
+    // Calculate starting X to center the formation
     const formationWidth = this.cols * SETTINGS.ENEMY_SPACING_X;
     this.formationX = (SETTINGS.GAME_WIDTH - formationWidth) / 2;
 
+    // Create grid of enemies
     for (let row = 0; row < this.rows; row++) {
       this.enemies[row] = [];
       
       for (let col = 0; col < this.cols; col++) {
+        // Calculate enemy position relative to formation
         const x = this.formationX + col * SETTINGS.ENEMY_SPACING_X;
         const y = this.formationY + row * SETTINGS.ENEMY_SPACING_Y;
 
@@ -55,8 +58,10 @@ export class EnemyFormation {
   }
 
   update(deltaTime) {
+    // Move the entire formation horizontally
     this.formationX += this.speed * this.direction * deltaTime;
 
+    // Check if formation hit screen edge
     const formationWidth = this.cols * SETTINGS.ENEMY_SPACING_X;
     const leftEdge = this.formationX;
     const rightEdge = this.formationX + formationWidth;
@@ -77,6 +82,7 @@ export class EnemyFormation {
       this.formationY += SETTINGS.ENEMY_DROP_DISTANCE;
     }
 
+    // Update all individual enemy positions
     this.updateEnemyPositions();
   }
 
@@ -86,6 +92,7 @@ export class EnemyFormation {
         const enemy = this.enemies[row][col];
 
         if (enemy && !enemy.isDead) {
+          // Calculate new position relative to formation
           const x = this.formationX + col * SETTINGS.ENEMY_SPACING_X;
           const y = this.formationY + row * SETTINGS.ENEMY_SPACING_Y;
 
@@ -111,6 +118,7 @@ export class EnemyFormation {
     }
   }
 
+  // Clear all enemies
   destroy() {
     for (let row = 0; row < this.rows; row++) {
       for (let col = 0; col < this.cols; col++) {
