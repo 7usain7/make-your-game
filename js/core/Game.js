@@ -228,8 +228,9 @@ export class Game {
 
     let game = null;
 
-    const mainMenu = new MainMenu(() => {
+    const mainMenu = new MainMenu( async () => {
       game = new Game();
+      await game.initSounds(); 
       game.start();
     });
   }
